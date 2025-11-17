@@ -1,0 +1,1708 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>RevEmpire Hub – All Platforms in One Place</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --bg: #050608;
+      --bg-alt: #0b0e13;
+      --card: #151923;
+      --accent: #ff7a1a;
+      --accent-soft: rgba(255, 122, 26, 0.12);
+      --text: #f7f7f7;
+      --text-muted: #a0a4b8;
+      --border: #262b39;
+      --radius-lg: 18px;
+      --radius-xl: 26px;
+      --shadow-soft: 0 22px 40px rgba(0, 0, 0, 0.55);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #141824 0, #050608 45%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 16px;
+    }
+
+    .app-shell {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 18px 20px;
+      margin-bottom: 20px;
+      background: linear-gradient(135deg, rgba(255, 122, 26, 0.12), rgba(0, 0, 0, 0.6));
+      border-radius: var(--radius-xl);
+      border: 1px solid rgba(255, 122, 26, 0.4);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .brand-logo {
+      width: 76px;
+      height: 76px;
+      border-radius: 16px;
+      background: none;
+      box-shadow: none;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .brand-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      border-radius: 16px;
+    }
+
+    .brand-text h1 {
+      font-size: 22px;
+      letter-spacing: 0.02em;
+    }
+
+    .brand-text p {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .btn {
+      border-radius: 999px;
+      border: 1px solid transparent;
+      padding: 8px 16px;
+      font-size: 13px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      color: var(--text);
+      transition: background 0.18s ease, transform 0.12s ease, box-shadow 0.18s ease, border 0.18s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #ffb049, #ff7a1a);
+      color: #100b07;
+      font-weight: 600;
+      box-shadow: 0 13px 28px rgba(255, 122, 26, 0.6);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 18px 38px rgba(255, 122, 26, 0.7);
+    }
+
+    .btn-outline {
+      border-color: rgba(255, 255, 255, 0.18);
+      background: rgba(7, 10, 17, 0.8);
+    }
+
+    .btn-outline:hover {
+      background: rgba(13, 18, 30, 0.95);
+      transform: translateY(-1px);
+    }
+
+    main {
+      margin-bottom: 40px;
+    }
+
+    .section {
+      margin-bottom: 26px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 0 2px 8px;
+    }
+
+    .section-title {
+      font-size: 17px;
+      font-weight: 600;
+    }
+
+    .section-subtitle {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .row-scroll {
+      display: flex;
+      gap: 14px;
+      overflow-x: auto;
+      padding: 2px 2px 6px;
+      scrollbar-width: thin;
+      scrollbar-color: #444 var(--bg);
+    }
+
+    .row-scroll::-webkit-scrollbar {
+      height: 6px;
+    }
+
+    .row-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .row-scroll::-webkit-scrollbar-thumb {
+      background: #34384a;
+      border-radius: 999px;
+    }
+
+    .app-card {
+      flex: 0 0 210px;
+      background: radial-gradient(circle at top left, #222838, #121622);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      box-shadow: 0 18px 30px rgba(0, 0, 0, 0.52);
+      padding: 10px 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: transform 0.16s ease, box-shadow 0.18s ease, border 0.18s ease, background 0.18s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .app-card::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background: radial-gradient(circle at top, rgba(255, 122, 26, 0.16), transparent 60%);
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      pointer-events: none;
+    }
+
+    .app-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 28px 55px rgba(0, 0, 0, 0.7);
+      border-color: rgba(255, 122, 26, 0.65);
+    }
+
+    .app-card:hover::before {
+      opacity: 1;
+    }
+
+    .app-thumb {
+      height: 110px;
+      border-radius: 14px;
+      background: radial-gradient(circle at 30% 30%, #ffe5c6, #ff7a1a);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      font-weight: 800;
+      color: #181218;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .app-thumb span {
+      mix-blend-mode: multiply;
+      filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.4));
+    }
+
+    .app-pill {
+      position: absolute;
+      bottom: 8px;
+      left: 8px;
+      font-size: 10px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(5, 6, 8, 0.85);
+      color: var(--text-muted);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(8px);
+    }
+
+    .status-pill {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      font-size: 10px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      background: rgba(2, 180, 98, 0.16);
+      border: 1px solid rgba(2, 180, 98, 0.5);
+      color: #8fffd0;
+      backdrop-filter: blur(8px);
+    }
+
+    .status-pill.beta {
+      background: rgba(255, 186, 54, 0.14);
+      border-color: rgba(255, 186, 54, 0.6);
+      color: #ffe3a9;
+    }
+
+    .status-pill.soon {
+      background: rgba(119, 119, 119, 0.16);
+      border-color: rgba(160, 160, 160, 0.7);
+      color: #e4e4e4;
+    }
+
+    .app-info {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .app-name {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .app-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.35;
+      min-height: 32px;
+    }
+
+    .app-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .app-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .tag-pill {
+      font-size: 10px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(61, 69, 100, 0.7);
+      color: #d5d9f4;
+    }
+
+    .app-actions {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .btn-xs {
+      font-size: 11px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(14, 17, 27, 0.9);
+      color: var(--text);
+      cursor: pointer;
+      flex: 1;
+      display: inline-flex;
+      justify-content: center;
+      gap: 6px;
+      align-items: center;
+      transition: background 0.15s ease, transform 0.12s ease;
+    }
+
+    .btn-xs.primary {
+      background: linear-gradient(135deg, #ffb54f, #ff7a1a);
+      color: #141218;
+      font-weight: 600;
+      border-color: rgba(255, 122, 26, 0.8);
+    }
+
+    .btn-xs:hover {
+      transform: translateY(-1px);
+      background: rgba(26, 30, 44, 0.95);
+    }
+
+    .btn-xs.primary:hover {
+      background: linear-gradient(135deg, #ffc973, #ff8a32);
+    }
+
+    .footer-note {
+      font-size: 11px;
+      color: var(--text-muted);
+      text-align: center;
+      opacity: 0.8;
+      margin-bottom: 10px;
+    }
+
+    /* Modern layout refinements (non-breaking, Netflix-inspired) */
+    body {
+      line-height: 1.4;
+    }
+
+    .app-shell {
+      max-width: 1280px;
+      padding-top: 4px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(16px);
+      background:
+        linear-gradient(135deg, rgba(255, 122, 26, 0.16), rgba(0, 0, 0, 0.85));
+      margin-bottom: 24px;
+    }
+
+    .brand-text h1 {
+      font-size: 24px;
+    }
+
+    .section {
+      margin-bottom: 30px;
+      position: relative;
+    }
+
+    .section-title {
+      font-size: 18px;
+      letter-spacing: 0.03em;
+    }
+
+    .row-scroll {
+      padding: 4px 36px 12px;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .row-scroll .app-card {
+      flex: 0 0 240px;
+      scroll-snap-align: start;
+    }
+
+    .row-scroll .app-card:hover {
+      transform: translateY(-6px) scale(1.04);
+    }
+
+    .app-thumb {
+      height: 135px;
+      border-radius: 16px;
+    }
+
+    .app-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .app-thumb-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.15));
+      opacity: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.2s ease;
+    }
+
+    .app-thumb-play {
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      background: rgba(247, 247, 247, 0.96);
+      color: #050608;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.8);
+    }
+
+    .app-card:hover .app-thumb-overlay {
+      opacity: 1;
+    }
+
+    .row-nav {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      pointer-events: none;
+      padding: 0 4px;
+    }
+
+    .row-arrow {
+      width: 32px;
+      height: 48px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(5, 6, 8, 0.9);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      pointer-events: auto;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.7);
+    }
+
+    .row-arrow span {
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    #hero-copy {
+      transition: opacity 0.35s ease;
+    }
+
+    #hero-copy.hero-fade {
+      opacity: 0;
+    }
+
+    .hero-main-title {
+      font-size: 34px;
+    }
+
+    .hero {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 5fr);
+      gap: 24px;
+      padding: 22px 20px 24px;
+      margin-bottom: 26px;
+      border-radius: var(--radius-xl);
+      background: radial-gradient(circle at 0 0, rgba(255, 122, 26, 0.28), transparent 55%),
+                  radial-gradient(circle at 80% 40%, rgba(0, 0, 0, 0.9), #050608 70%);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      box-shadow: 0 26px 60px rgba(0, 0, 0, 0.8);
+      overflow: hidden;
+    }
+
+    /* Ad card styles – visually aligned with app cards */
+    .app-card.ad-card {
+      display: flex;
+      padding: 0;
+    }
+
+    .ad-card-inner {
+      border-radius: var(--radius-lg);
+      border: 1px dashed rgba(255, 122, 26, 0.8);
+      background:
+        radial-gradient(circle at 5% 0, rgba(255, 122, 26, 0.22), transparent 65%),
+        radial-gradient(circle at 95% 100%, rgba(255, 122, 26, 0.12), rgba(5, 6, 8, 0.96));
+      padding: 12px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      width: 100%;
+      justify-content: center;
+    }
+
+    .ad-card-label {
+      align-self: flex-start;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(5, 6, 8, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: var(--text-muted);
+    }
+
+    .ad-slot {
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .hero-main-title {
+      font-size: 32px;
+      line-height: 1.1;
+      letter-spacing: 0.03em;
+      margin-bottom: 10px;
+    }
+
+    .hero-kicker {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .hero-tagline {
+      font-size: 14px;
+      max-width: 440px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .hero-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .hero-btn-play {
+      background: #f7f7f7;
+      color: #050608;
+      font-weight: 600;
+      padding-inline: 20px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      padding-block: 9px;
+    }
+
+    .hero-btn-play span.icon {
+      width: 18px;
+      height: 18px;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #050608;
+      color: #f7f7f7;
+      font-size: 11px;
+    }
+
+    .hero-btn-more {
+      padding-inline: 18px;
+      padding-block: 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(2, 4, 9, 0.9);
+      color: var(--text);
+      cursor: pointer;
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hero-rating-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      font-size: 11px;
+    }
+
+    .hero-rating-pill span.badge {
+      padding: 2px 5px;
+      border-radius: 4px;
+      background: #e50914;
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    .hero-visual {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      min-height: 180px;
+      background: linear-gradient(120deg, #26100a, #060b17 55%, #050608 90%);
+      display: flex;
+      align-items: stretch;
+      justify-content: stretch;
+      isolation: isolate;
+    }
+
+    .hero-gradient-left {
+      flex: 1.8;
+      background: radial-gradient(circle at 40% 30%, rgba(255, 153, 71, 0.9), transparent 65%);
+      mix-blend-mode: screen;
+    }
+
+    .hero-gradient-right {
+      flex: 2.2;
+      background: radial-gradient(circle at 80% 80%, rgba(5, 120, 255, 0.9), transparent 60%);
+      mix-blend-mode: screen;
+    }
+
+    .hero-overlay-shadow {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 40%, transparent 0, rgba(0, 0, 0, 0.8) 80%);
+      pointer-events: none;
+    }
+
+    .ad-tile {
+      margin-bottom: 24px;
+      border-radius: var(--radius-lg);
+      border: 1px dashed rgba(255, 122, 26, 0.6);
+      background: radial-gradient(circle at 10% 0, rgba(255, 122, 26, 0.18), transparent 65%),
+                  rgba(5, 6, 8, 0.9);
+      min-height: 90px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 14px;
+    }
+
+    .ad-tile-inner-placeholder {
+      font-size: 11px;
+      color: var(--text-muted);
+      text-align: center;
+      opacity: 0.7;
+    }
+
+    .admin-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+    }
+
+    .admin-modal {
+      width: 100%;
+      max-width: 360px;
+      background: #050608;
+      border-radius: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.9);
+      padding: 18px 18px 16px;
+    }
+
+    .admin-modal h2 {
+      font-size: 18px;
+      margin-bottom: 4px;
+    }
+
+    .admin-modal p {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .admin-field {
+      margin-bottom: 10px;
+    }
+
+    .admin-field label {
+      display: block;
+      font-size: 11px;
+      margin-bottom: 4px;
+      color: var(--text-muted);
+    }
+
+    .admin-field input,
+    .admin-field select,
+    .admin-field textarea {
+      width: 100%;
+      padding: 7px 9px;
+      border-radius: 9px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: #050608;
+      color: var(--text);
+      font-size: 13px;
+    }
+
+    .admin-buttons {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .admin-buttons button {
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(11, 14, 22, 0.95);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .admin-buttons button.admin-primary {
+      background: linear-gradient(135deg, #ffb049, #ff7a1a);
+      color: #100b07;
+      border-color: rgba(255, 122, 26, 0.8);
+      font-weight: 600;
+    }
+
+    .admin-hint {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 8px;
+      opacity: 0.75;
+    }
+
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero-visual {
+        min-height: 150px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .header-actions {
+        width: 100%;
+        justify-content: flex-start;
+      }
+
+      .row-scroll {
+        padding-bottom: 10px;
+      }
+
+      .app-card {
+        flex: 0 0 180px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      body {
+        padding: 10px;
+      }
+
+      header {
+        padding: 14px 14px;
+      }
+
+      .brand-text h1 {
+        font-size: 18px;
+      }
+
+      .brand-text p {
+        font-size: 12px;
+      }
+
+      .app-card {
+        flex: 0 0 170px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header>
+      <div class="brand-block">
+        <div class="brand-logo">
+          <img src="rev-logo.png" alt="RevEmpire Logo" />
+        </div>
+        <div class="brand-text">
+          <h1>RevEmpire Hub</h1>
+          <p>One place to launch every game, tool, and platform in your empire.</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-outline" type="button" onclick="filterCategory('all')">
+          All Experiences
+        </button>
+        <button class="btn btn-primary" type="button">
+          Sign in to RevEmpire
+        </button>
+      </div>
+        </header>
+
+    <section class="hero" id="hero">
+      <div id="hero-copy">
+        <div class="hero-kicker">Featured experience</div>
+        <h2 class="hero-main-title" id="hero-title">RevEmpire Life &amp; Hustle</h2>
+        <p class="hero-tagline" id="hero-tagline">
+          Build your digital empire, stack earnings, and break free from the 9–5 grind in a living,
+          evolving sim experience.
+        </p>
+        <p class="hero-meta" id="hero-meta">Sim • Strategy • Play-to-earn inspired</p>
+        <div class="hero-buttons">
+          <button class="hero-btn-play" type="button" id="hero-play-btn">
+            <span class="icon">▶</span>
+            Play
+          </button>
+          <button class="hero-btn-more" type="button" id="hero-more-btn">
+            More info
+          </button>
+        </div>
+        <div class="hero-rating-pill">
+          <span class="badge">TOP</span>
+          <span>Flagship game in your hub</span>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-gradient-left"></div>
+        <div class="hero-gradient-right"></div>
+        <div class="hero-overlay-shadow"></div>
+      </div>
+    </section>
+
+    <section class="ad-tile">
+      <div id="revempire-ad-slot" class="ad-tile-inner-placeholder">
+        <!-- Monetag / Asterra impression code will be injected here from your Backoffice. -->
+        Ad space (placeholder) – this area stays blank on the live hub until you paste ad code in your admin.
+      </div>
+    </section>
+
+    <main id="hub-content">
+      <!-- Sections will be injected via JS -->
+    </main>
+
+    <p class="footer-note">
+      Tip: Edit the <code>apps</code> array in the script to plug in your real platforms and URLs.
+    </p>
+  </div>
+
+  <script>
+    // CONFIG: Define all your platforms/apps here.
+    // You can later fetch this from a JSON endpoint if you prefer.
+    const apps = [
+      {
+        id: "revempire-main",
+        name: "RevEmpire Main Platform",
+        category: "earnings",
+        featured: true,
+        emoji: "👑",
+        description: "The core RevEmpire platform for earnings, adpacks, and account management.",
+        status: "live", // live | beta | soon
+        tags: ["Earnings", "Dashboard"],
+        url: "https://revempire.net"
+      },
+      {
+        id: "life-hustle",
+        name: "RevEmpire Life & Hustle Game",
+        category: "games",
+        featured: true,
+        emoji: "🎮",
+        description: "Sim-life game where you build your RevEmpire to escape the 9–5 grind.",
+        status: "beta",
+        tags: ["Sim", "Strategy"],
+        url: "#"
+      },
+      {
+        id: "empireclick",
+        name: "EmpireClick Land Game",
+        category: "games",
+        featured: true,
+        emoji: "🗺️",
+        description: "Claim land, earn RevCoins over time, and grow your virtual real estate empire.",
+        status: "beta",
+        tags: ["Idle", "Land"],
+        url: "#"
+      },
+      {
+        id: "rev-sweep",
+        name: "RevSweep Phone Cleaner",
+        category: "tools",
+        featured: false,
+        emoji: "🧹",
+        description: "Phone cleaner and optimizer branded with RevEmpire—free up space and boost speed.",
+        status: "live",
+        tags: ["Utility", "Mobile"],
+        url: "#"
+      },
+      {
+        id: "socialcreditu",
+        name: "SocialCreditU Community",
+        category: "community",
+        featured: true,
+        emoji: "💬",
+        description: "A social hub where RevEmpire members connect, share wins, and level up together.",
+        status: "soon",
+        tags: ["Community"],
+        url: "#"
+      },
+      {
+        id: "telegram",
+        name: "RevEmpire Telegram",
+        category: "community",
+        featured: false,
+        emoji: "📲",
+        description: "Join the official RevEmpire Telegram channel for updates and drops.",
+        status: "live",
+        tags: ["Chat"],
+        url: "https://t.me/JoinRevEmpire"
+      },
+      {
+        id: "galactic",
+        name: "RevEmpire Galactic Warfare",
+        category: "games",
+        featured: false,
+        emoji: "🚀",
+        description: "Space shooter where you upgrade ships, defeat bosses, and earn rewards.",
+        status: "beta",
+        tags: ["Action"],
+        url: "#"
+      },
+      {
+        id: "calculators",
+        name: "RevEmpire Calculators",
+        category: "tools",
+        featured: false,
+        emoji: "📈",
+        description: "Compounding and earnings calculators to model your RevEmpire growth.",
+        status: "live",
+        tags: ["Finance"],
+        url: "#"
+      }
+    ];
+
+    const sectionsConfig = [
+      {
+        id: "featured",
+        title: "Featured Experiences",
+        subtitle: "Flagship platforms and games you should start with.",
+        filter: (app) => app.featured
+      },
+      {
+        id: "games",
+        title: "Games & Simulations",
+        subtitle: "Play-to-earn style games and interactive experiences.",
+        filter: (app) => app.category === "games"
+      },
+      {
+        id: "tools",
+        title: "Tools & Utilities",
+        subtitle: "Apps that help you manage, optimize, and plan your empire.",
+        filter: (app) => app.category === "tools"
+      },
+      {
+        id: "community",
+        title: "Community & Social",
+        subtitle: "Hangouts, chat, and social hubs for RevEmpire members.",
+        filter: (app) => app.category === "community"
+      },
+      {
+        id: "earnings",
+        title: "Money & Earnings Hub",
+        subtitle: "Core places where your earnings and APY magic happen.",
+        filter: (app) => app.category === "earnings"
+      }
+    ];
+
+    const hubContent = document.getElementById("hub-content");
+
+    // Local app state (base config + admin overrides stored in localStorage)
+    const APPS_STATE_KEY = "revempireAppsState";
+    let currentCategoryFilter = "all";
+
+    function loadAppsState() {
+      try {
+        const raw = localStorage.getItem(APPS_STATE_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.apps)) {
+          return parsed.apps;
+        }
+      } catch (e) {
+        // ignore parse/storage errors
+      }
+      return null;
+    }
+
+    let runtimeApps = (function initRuntimeApps() {
+      const saved = loadAppsState();
+      return saved ? saved : apps.slice();
+    })();
+
+    function persistApps() {
+      try {
+        localStorage.setItem(APPS_STATE_KEY, JSON.stringify({ apps: runtimeApps }));
+      } catch (e) {
+        // ignore storage errors
+      }
+    }
+
+    function getApps() {
+      return runtimeApps;
+    }
+
+    // Hero carousel state (rotates through featured apps like a Netflix hero)
+    let heroIndex = 0;
+
+    function getHeroList() {
+      const all = getApps();
+      const featured = all.filter(app => app.featured);
+      return featured.length ? featured : all;
+    }
+
+    function updateHeroFromCurrent() {
+      const list = getHeroList();
+      if (!list.length) return;
+      const app = list[heroIndex];
+
+      const titleEl = document.getElementById("hero-title");
+      const taglineEl = document.getElementById("hero-tagline");
+      const metaEl = document.getElementById("hero-meta");
+      const copyEl = document.getElementById("hero-copy");
+
+      const applyContent = () => {
+        if (titleEl) titleEl.textContent = app.name;
+        if (taglineEl) taglineEl.textContent = app.description;
+        if (metaEl) {
+          const statusText = statusLabel(app.status);
+          const catText = categoryLabel(app.category);
+          metaEl.textContent = `${catText} • ${statusText}`;
+        }
+        if (copyEl) copyEl.classList.remove("hero-fade");
+      };
+
+      if (copyEl) {
+        copyEl.classList.add("hero-fade");
+        setTimeout(applyContent, 200);
+      } else {
+        applyContent();
+      }
+    }
+
+    function rotateHero() {
+      const list = getHeroList();
+      if (!list.length) return;
+      heroIndex = (heroIndex + 1) % list.length;
+      updateHeroFromCurrent();
+    }
+
+    function renderHub(filteredCategory = "all") {
+      hubContent.innerHTML = "";
+      sectionsConfig.forEach(section => {
+        const appsInSection = getApps().filter(app => {
+          if (!section.filter(app)) return false;
+          if (filteredCategory === "all") return true;
+          return app.category === filteredCategory;
+        });
+
+        if (appsInSection.length === 0) return;
+
+        const sectionEl = document.createElement("section");
+        sectionEl.className = "section";
+
+        const headerEl = document.createElement("div");
+        headerEl.className = "section-header";
+
+        const titleEl = document.createElement("div");
+        titleEl.innerHTML = `<div class="section-title">${section.title}</div>`;
+
+        const subtitleEl = document.createElement("div");
+        subtitleEl.className = "section-subtitle";
+        subtitleEl.textContent = section.subtitle;
+
+        headerEl.appendChild(titleEl);
+        headerEl.appendChild(subtitleEl);
+
+        const rowEl = document.createElement("div");
+        rowEl.className = "row-scroll";
+
+        // Insert exactly one ad card at a random position per section.
+        const adIndex = Math.floor(Math.random() * (appsInSection.length + 1));
+        let adInserted = false;
+
+        appsInSection.forEach((app, index) => {
+          if (index === adIndex) {
+            rowEl.appendChild(createAdCard(section.id));
+            adInserted = true;
+          }
+          const cardEl = createAppCard(app);
+          rowEl.appendChild(cardEl);
+        });
+
+        if (!adInserted) {
+          rowEl.appendChild(createAdCard(section.id));
+        }
+
+        sectionEl.appendChild(headerEl);
+        sectionEl.appendChild(rowEl);
+
+        // Row arrows (desktop + mobile)
+        const nav = document.createElement("div");
+        nav.className = "row-nav";
+
+        const leftBtn = document.createElement("button");
+        leftBtn.type = "button";
+        leftBtn.className = "row-arrow row-arrow-left";
+        leftBtn.innerHTML = "<span>&#10094;</span>";
+        leftBtn.addEventListener("click", () => scrollRow(rowEl, -1));
+
+        const rightBtn = document.createElement("button");
+        rightBtn.type = "button";
+        rightBtn.className = "row-arrow row-arrow-right";
+        rightBtn.innerHTML = "<span>&#10095;</span>";
+        rightBtn.addEventListener("click", () => scrollRow(rowEl, 1));
+
+        nav.appendChild(leftBtn);
+        nav.appendChild(rightBtn);
+        sectionEl.appendChild(nav);
+        hubContent.appendChild(sectionEl);
+      });
+    }
+
+    function scrollRow(rowEl, direction) {
+      if (!rowEl) return;
+      const amount = rowEl.clientWidth * 0.9 * direction;
+      rowEl.scrollBy({ left: amount, behavior: "smooth" });
+    }
+
+    function createAppCard(app) {
+      const card = document.createElement("article");
+      card.className = "app-card";
+
+      const thumb = document.createElement("div");
+      thumb.className = "app-thumb";
+
+      const emoji = app.emoji || defaultEmojiForCategory(app.category);
+
+      if (app.screenshot) {
+        const img = document.createElement("img");
+        img.src = app.screenshot;
+        img.alt = app.name || "";
+        img.loading = "lazy";
+        img.onerror = () => {
+          img.remove();
+          const emojiSpan = document.createElement("span");
+          emojiSpan.textContent = emoji || "🧩";
+          thumb.appendChild(emojiSpan);
+        };
+        thumb.appendChild(img);
+      } else {
+        const emojiSpan = document.createElement("span");
+        emojiSpan.textContent = emoji || "🧩";
+        thumb.appendChild(emojiSpan);
+      }
+
+      const pill = document.createElement("div");
+      pill.className = "app-pill";
+      pill.textContent = categoryLabel(app.category);
+      thumb.appendChild(pill);
+
+      const status = document.createElement("div");
+      status.className = "status-pill " + statusClass(app.status);
+      status.textContent = statusLabel(app.status);
+      thumb.appendChild(status);
+
+      const overlay = document.createElement("div");
+      overlay.className = "app-thumb-overlay";
+      overlay.innerHTML = '<div class="app-thumb-play">▶</div>';
+      thumb.appendChild(overlay);
+
+      const info = document.createElement("div");
+      info.className = "app-info";
+      info.innerHTML = `
+        <div class="app-name">${app.name}</div>
+        <div class="app-desc">${app.description}</div>
+      `;
+
+      const meta = document.createElement("div");
+      meta.className = "app-meta";
+
+      const tagsWrap = document.createElement("div");
+      tagsWrap.className = "app-tags";
+      (app.tags || []).forEach(tag => {
+        const tagEl = document.createElement("span");
+        tagEl.className = "tag-pill";
+        tagEl.textContent = tag;
+        tagsWrap.appendChild(tagEl);
+      });
+
+      const tiny = document.createElement("span");
+      tiny.className = "section-subtitle";
+      tiny.textContent = app.status === "live" ? "Ready to use" :
+                         app.status === "beta" ? "In testing" :
+                         "Coming soon";
+
+      meta.appendChild(tagsWrap);
+      meta.appendChild(tiny);
+
+      const actions = document.createElement("div");
+      actions.className = "app-actions";
+
+      const launchBtn = document.createElement("button");
+      launchBtn.className = "btn-xs primary";
+      launchBtn.type = "button";
+      launchBtn.textContent = app.status === "soon" ? "Preview Info" : "Launch App";
+      launchBtn.addEventListener("click", () => {
+        if (app.status === "soon") {
+          alert(`${app.name} is marked as "Coming Soon". You can still link a preview page when it's ready.`);
+        } else if (app.url && app.url !== "#") {
+          window.open(app.url, "_blank", "noopener");
+        } else {
+          alert("No URL set yet. Edit the apps[] config to add a link.");
+        }
+      });
+
+      const detailsBtn = document.createElement("button");
+      detailsBtn.className = "btn-xs";
+      detailsBtn.type = "button";
+      detailsBtn.textContent = "Details";
+      detailsBtn.addEventListener("click", () => {
+        alert(
+          `${app.name}\n\n` +
+          `Category: ${categoryLabel(app.category)}\n` +
+          `Status: ${statusLabel(app.status)}\n\n` +
+          `${app.description}`
+        );
+      });
+
+      actions.appendChild(launchBtn);
+      actions.appendChild(detailsBtn);
+
+      card.appendChild(thumb);
+      card.appendChild(info);
+      card.appendChild(meta);
+      card.appendChild(actions);
+
+      return card;
+    }
+
+    // Creates an ad card that visually matches app cards.
+    // Paste your Monetag / Asterra snippet into the inner .ad-slot div (target by data-section).
+    function createAdCard(sectionId) {
+      const card = document.createElement("article");
+      card.className = "app-card ad-card";
+
+      const inner = document.createElement("div");
+      inner.className = "ad-card-inner";
+
+      const label = document.createElement("div");
+      label.className = "ad-card-label";
+      label.textContent = "Ad";
+
+      const slot = document.createElement("div");
+      slot.className = "ad-slot";
+      slot.dataset.section = sectionId;
+      slot.textContent =
+        'Ad space \u2013 paste Monetag / Asterra code here for the "' + sectionId + '" section.';
+
+      inner.appendChild(label);
+      inner.appendChild(slot);
+      card.appendChild(inner);
+
+      return card;
+    }
+
+    function defaultEmojiForCategory(cat) {
+      switch (cat) {
+        case "games": return "🎮";
+        case "tools": return "🛠️";
+        case "community": return "💬";
+        case "earnings": return "💰";
+        default: return "🧩";
+      }
+    }
+
+    function categoryLabel(cat) {
+      switch (cat) {
+        case "games": return "Game";
+        case "tools": return "Tool";
+        case "community": return "Community";
+        case "earnings": return "Earnings";
+        default: return "App";
+      }
+    }
+
+    function statusLabel(status) {
+      switch (status) {
+        case "live": return "Live";
+        case "beta": return "Beta";
+        case "soon": return "Coming Soon";
+        default: return "Unknown";
+      }
+    }
+
+    function statusClass(status) {
+      switch (status) {
+        case "live": return "live";
+        case "beta": return "beta";
+        case "soon": return "soon";
+        default: return "";
+      }
+    }
+
+    function filterCategory(cat) {
+      currentCategoryFilter = cat || "all";
+      renderHub(currentCategoryFilter);
+    }
+
+    const ADMIN_STATE_KEY = "revempireAdminLoggedIn";
+
+function isAdminLoggedIn() {
+  try {
+    return localStorage.getItem(ADMIN_STATE_KEY) === "true";
+  } catch (e) {
+    return false;
+  }
+}
+
+function setAdminLoggedIn(value) {
+  try {
+    localStorage.setItem(ADMIN_STATE_KEY, value ? "true" : "false");
+  } catch (e) {
+    // ignore
+  }
+}
+
+function openAdminModal() {
+  const backdrop = document.getElementById("admin-modal-backdrop");
+  if (backdrop) backdrop.style.display = "flex";
+}
+
+function closeAdminModal() {
+  const backdrop = document.getElementById("admin-modal-backdrop");
+  if (backdrop) backdrop.style.display = "none";
+}
+
+function openAppsManager() {
+  let backdrop = document.getElementById("admin-apps-backdrop");
+  if (!backdrop) {
+    backdrop = document.createElement("div");
+    backdrop.id = "admin-apps-backdrop";
+    backdrop.className = "admin-modal-backdrop";
+    backdrop.innerHTML = `
+      <div class="admin-modal">
+        <h2>Apps Manager</h2>
+        <p>Manage your platforms here. Changes are saved only in this browser using localStorage.</p>
+        <form id="apps-manager-form">
+          <div class="admin-field">
+            <label for="apps-manager-select">Select platform</label>
+            <select id="apps-manager-select"></select>
+          </div>
+          <div class="admin-field">
+            <label for="apps-manager-name">Name</label>
+            <input id="apps-manager-name" type="text" />
+          </div>
+          <div class="admin-field">
+            <label for="apps-manager-category">Category</label>
+            <select id="apps-manager-category">
+              <option value="games">Games</option>
+              <option value="tools">Tools</option>
+              <option value="community">Community</option>
+              <option value="earnings">Earnings</option>
+            </select>
+          </div>
+          <div class="admin-field">
+            <label for="apps-manager-status">Status</label>
+            <select id="apps-manager-status">
+              <option value="live">Live</option>
+              <option value="beta">Beta</option>
+              <option value="soon">Coming Soon</option>
+            </select>
+          </div>
+          <div class="admin-field">
+            <label for="apps-manager-url">Launch URL</label>
+            <input id="apps-manager-url" type="text" />
+          </div>
+          <div class="admin-field">
+            <label for="apps-manager-screenshot">Screenshot URL (optional)</label>
+            <input id="apps-manager-screenshot" type="text" />
+          </div>
+          <div class="admin-field">
+            <label for="apps-manager-tags">Tags (comma separated)</label>
+            <input id="apps-manager-tags" type="text" />
+          </div>
+          <div class="admin-field">
+            <label>
+              <input id="apps-manager-featured" type="checkbox" />
+              Featured in hero and Featured section
+            </label>
+          </div>
+          <div class="admin-buttons">
+            <button type="button" id="apps-manager-close">Close</button>
+            <button type="button" id="apps-manager-add">Add as new</button>
+            <button type="submit" class="admin-primary">Save changes</button>
+          </div>
+          <div class="admin-hint">Tip: if you leave Screenshot empty, the tile will use a category-based fallback image.</div>
+        </form>
+      </div>
+    `;
+    document.body.appendChild(backdrop);
+
+    const form = document.getElementById("apps-manager-form");
+    const select = document.getElementById("apps-manager-select");
+    const closeBtn = document.getElementById("apps-manager-close");
+    const addBtn = document.getElementById("apps-manager-add");
+    const nameInput = document.getElementById("apps-manager-name");
+    const categoryInput = document.getElementById("apps-manager-category");
+    const statusInput = document.getElementById("apps-manager-status");
+    const urlInput = document.getElementById("apps-manager-url");
+    const screenshotInput = document.getElementById("apps-manager-screenshot");
+    const tagsInput = document.getElementById("apps-manager-tags");
+    const featuredInput = document.getElementById("apps-manager-featured");
+
+    function populateSelect() {
+      const list = getApps();
+      select.innerHTML = "";
+      list.forEach((app, index) => {
+        const opt = document.createElement("option");
+        opt.value = String(index);
+        opt.textContent = app.name || app.id || `App ${index + 1}`;
+        select.appendChild(opt);
+      });
+      if (list.length > 0) {
+        select.value = "0";
+        loadFromApp(0);
+      }
+    }
+
+    function loadFromApp(index) {
+      const list = getApps();
+      const app = list[index];
+      if (!app) return;
+      nameInput.value = app.name || "";
+      categoryInput.value = app.category || "games";
+      statusInput.value = app.status || "live";
+      urlInput.value = app.url || "";
+      screenshotInput.value = app.screenshot || "";
+      tagsInput.value = (app.tags || []).join(", ");
+      featuredInput.checked = !!app.featured;
+    }
+
+    function applyFormToApp(app) {
+      const name = nameInput.value.trim();
+      if (name) app.name = name;
+      app.category = categoryInput.value || "games";
+      app.status = statusInput.value || "live";
+      app.url = urlInput.value.trim();
+      const shot = screenshotInput.value.trim();
+      app.screenshot = shot || "";
+      const tagsRaw = tagsInput.value.trim();
+      app.tags = tagsRaw
+        ? tagsRaw.split(",").map(t => t.trim()).filter(Boolean)
+        : [];
+      app.featured = !!featuredInput.checked;
+      if (!app.id) {
+        app.id = (app.name || "app").toLowerCase().replace(/[^a-z0-9]+/g, "-") + "-" + Date.now();
+      }
+    }
+
+    select.addEventListener("change", () => {
+      const index = parseInt(select.value, 10);
+      if (!isNaN(index)) {
+        loadFromApp(index);
+      }
+    });
+
+    if (closeBtn) {
+      closeBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        backdrop.style.display = "none";
+      });
+    }
+
+    if (form) {
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const index = parseInt(select.value, 10);
+        const list = getApps();
+        if (!isNaN(index) && list[index]) {
+          applyFormToApp(list[index]);
+          runtimeApps = list;
+          persistApps();
+          renderHub(currentCategoryFilter);
+          updateHeroFromCurrent();
+          alert("Platform updated in this browser.");
+        }
+      });
+    }
+
+    if (addBtn) {
+      addBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        const list = getApps().slice();
+        const newApp = {
+          id: "",
+          name: "",
+          category: "games",
+          featured: false,
+          emoji: "",
+          description: "",
+          status: "live",
+          tags: [],
+          url: "#",
+          screenshot: ""
+        };
+        applyFormToApp(newApp);
+        list.push(newApp);
+        runtimeApps = list;
+        persistApps();
+        renderHub(currentCategoryFilter);
+        updateHeroFromCurrent();
+        populateSelect();
+        select.value = String(list.length - 1);
+        alert("New platform added in this browser.");
+      });
+    }
+
+    populateSelect();
+  } else {
+    const select = document.getElementById("apps-manager-select");
+    if (select) {
+      // Refresh list from current runtimeApps
+      while (select.firstChild) select.removeChild(select.firstChild);
+      getApps().forEach((app, index) => {
+        const opt = document.createElement("option");
+        opt.value = String(index);
+        opt.textContent = app.name || app.id || `App ${index + 1}`;
+        select.appendChild(opt);
+      });
+      if (getApps().length > 0) {
+        select.value = "0";
+      }
+    }
+  }
+
+  backdrop.style.display = "flex";
+}
+
+// Initial render + hero carousel start
+    renderHub();
+    updateHeroFromCurrent();
+    setInterval(rotateHero, 6000);
+
+// Hero button wiring – always uses current hero app
+const heroPlayBtn = document.getElementById("hero-play-btn");
+const heroMoreBtn = document.getElementById("hero-more-btn");
+if (heroPlayBtn) {
+  heroPlayBtn.addEventListener("click", () => {
+    const list = getHeroList();
+    if (!list.length) return;
+    const app = list[heroIndex];
+    if (app.url && app.url !== "#") {
+      window.open(app.url, "_blank", "noopener");
+    } else {
+      alert("No URL set yet for " + app.name + ". Edit the apps[] config to add a link.");
+    }
+  });
+}
+if (heroMoreBtn) {
+  heroMoreBtn.addEventListener("click", () => {
+    const list = getHeroList();
+    if (!list.length) return;
+    const app = list[heroIndex];
+    alert(
+      app.name + "\\n\\n" +
+      "Category: " + categoryLabel(app.category) + "\\n" +
+      "Status: " + statusLabel(app.status) + "\\n\\n" +
+      app.description
+    );
+  });
+}
+
+// Admin modal markup injection
+(function setupAdminModal() {
+  const backdrop = document.createElement("div");
+  backdrop.id = "admin-modal-backdrop";
+  backdrop.className = "admin-modal-backdrop";
+  backdrop.innerHTML = `
+    <div class="admin-modal">
+      <h2>RevEmpire Admin Login</h2>
+      <p>Backoffice access is hidden from members. Use this panel to manage hub settings and ad slots.</p>
+      <form id="admin-login-form">
+        <div class="admin-field">
+          <label for="admin-username">Username</label>
+          <input id="admin-username" name="username" type="text" autocomplete="username" />
+        </div>
+        <div class="admin-field">
+          <label for="admin-password">Password</label>
+          <input id="admin-password" name="password" type="password" autocomplete="current-password" />
+        </div>
+        <div class="admin-buttons">
+          <button type="button" id="admin-cancel" aria-label="Close admin login">Cancel</button>
+          <button type="submit" class="admin-primary">Sign in</button>
+        </div>
+        <div class="admin-hint">Shortcut: press Ctrl + Shift + A to open this admin login. Login state is remembered in this browser.</div>
+      </form>
+    </div>
+  `;
+  document.body.appendChild(backdrop);
+
+  const form = document.getElementById("admin-login-form");
+  const cancelBtn = document.getElementById("admin-cancel");
+
+  if (cancelBtn) {
+    cancelBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      closeAdminModal();
+    });
+  }
+
+  if (form) {
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const user = document.getElementById("admin-username").value.trim();
+      const pass = document.getElementById("admin-password").value.trim();
+
+      // Default demo credentials – change these as needed or wire to a backend.
+      const DEFAULT_USER = "admin";
+      const DEFAULT_PASS = "revempire";
+
+      if (user === DEFAULT_USER && pass === DEFAULT_PASS) {
+        setAdminLoggedIn(true);
+        alert("Admin login successful. (Demo mode – changes are saved only in this browser.)");
+        closeAdminModal();
+        openAppsManager();
+      } else {
+        alert("Invalid admin credentials. Try again or update the defaults in the script.");
+      }
+    });
+  }
+
+  // Remember login from localStorage
+  if (isAdminLoggedIn()) {
+    // In a real build you would auto-load admin-only controls here.
+    // For now we just keep the state for you to hook into later.
+  }
+})();
+
+// Global keyboard shortcut for admin login
+window.addEventListener("keydown", (e) => {
+  const key = e.key || e.keyCode;
+  const isA = typeof key === "string" ? key.toLowerCase() === "a" : key === 65;
+  if (e.ctrlKey && e.shiftKey && isA) {
+    e.preventDefault();
+    openAdminModal();
+  }
+});
+  </script>
+</body>
+</html>
